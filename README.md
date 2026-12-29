@@ -1,4 +1,4 @@
-# Surface Slide 1.1.0
+# Surface Slide for Cinema 4D 1.1.0
 
 ![Surface Slide for Cinema 4D](assets/surface-slide-cover.png)
 
@@ -19,8 +19,8 @@ The workflow is inspired by [Maya’s Move Tool constraints](https://help.autode
 ## Installation
 
 1. Download the **Windows x64 ZIP** above. GitHub’s automatic source archives contain the public documentation and artwork only.
-2. Close Cinema 4D. When upgrading, keep your existing `SurfaceSlideNative.ini` if you have one. Move older plugin copies outside all plugin search paths.
-3. Extract the included `SurfaceSlideNative2027` folder into the `plugins` directory of your Cinema 4D preferences folder. Place any saved INI next to `surface_slide_native.xdl64`.
+2. Close Cinema 4D. When upgrading, save your existing `SurfaceSlide.ini` or `SurfaceSlideNative.ini`. Move older plugin copies outside all plugin search paths.
+3. Extract the included `SurfaceSlide` folder into the `plugins` directory of your Cinema 4D preferences folder. Place your saved INI next to `SurfaceSlide.xdl64`. On startup the plugin copies the legacy settings to `SurfaceSlide.ini` only if the new file is missing.
 4. Restart Cinema 4D. Open **Surface Slide Settings** from Extensions or search for it with **Shift+C**. Changes are saved automatically. The plugin folder must be writable to save settings.
 
 ## Which key should I hold?
