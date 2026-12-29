@@ -1,61 +1,68 @@
-# Surface Slide 1.0.0
+# Surface Slide 1.1.0
 
 ![Surface Slide for Cinema 4D](assets/surface-slide-cover.png)
 
-[Download 1.0.0 for Windows x64](https://github.com/VitalSkib/Surface-Slide-C4D-Plugin/releases/tag/v1.0.0)
+**Cinema 4D 2027 · Windows x64**
 
-In Autodesk Maya, the [Move Tool’s Transform Constraint](https://help.autodesk.com/cloudhelp/2027/ENU/Maya-Basics/files/GUID-9BCE8B23-6DA6-4C7F-B897-7E25D6E8A865.htm) lets you slide vertices and edges across the active mesh (**Surface**) or along its edges (**Edge**). When sliding across a surface, **Along Normals** projects each vertex back onto the mesh along its normal. **Closest Point** places it at the nearest point on the surface.
+[Download Surface Slide 1.1.0](https://github.com/VitalSkib/Surface-Slide-C4D-Plugin/releases/download/v1.1.0/Surface-Slide-1.1.0-Windows-x64.zip) · [Release notes and checksums](https://github.com/VitalSkib/Surface-Slide-C4D-Plugin/releases/tag/v1.1.0)
 
-Cinema 4D has a separate [Slide tool](https://help.maxon.net/c4d/2026/en-us/Content/html/XSLIDETOOL.html). Polygon Pen’s [Reproject Result](https://help.maxon.net/c4d/en-us/Content/html/TOOLPOLYPEN-MDATA_MAINGROUP.html) projects components onto a target surface behind them in the current view, typically a separate mesh used for retopology. It does not keep a copy of the mesh’s pre-edit shape as a projection target. Neither [Move](https://help.maxon.net/c4d/en-us/Content/html/TOOLMOVE.html) nor Polygon Pen offers the same choice of projection modes on the mesh’s original surface.
+Slide points, edges and polygons across the original surface of the mesh you’re editing. Keep using **Move** or **Polygon Pen**. Hold **M** or **Semicolon (`;`)** while dragging. Surface Slide keeps a reference in memory without adding a duplicate, tag or deformer to your scene.
 
-**Surface Slide** brings that workflow to Cinema 4D’s **Move** and **Polygon Pen**. Hold **M** for Along Normals or **;** for Closest Point while dragging a point, edge or polygon. The plugin stores the original surface of the mesh you’re editing in memory. You can slide several edges across that same surface without creating a second mesh or switching tools.
+The workflow is inspired by [Maya’s Move Tool constraints](https://help.autodesk.com/cloudhelp/2027/ENU/Maya-Basics/files/GUID-9BCE8B23-6DA6-4C7F-B897-7E25D6E8A865.htm). Cinema 4D has a dedicated [Slide tool](https://help.maxon.net/c4d/2027/en-us/Content/html/XSLIDETOOL.html). Surface Slide gives you both surface projection modes and automatic edge following during a regular drag.
+
+## What’s new in 1.1.0
+
+- Open **Extensions → Surface Slide Settings** to edit settings in the Attribute Manager while keeping your current tool active.
+- See the actual percentage traveled along an edge, a midpoint marker and an optional snap at 50%.
+- Choose a percentage step for Move and Polygon Pen. Keep it active or hold Shift when you need it.
 
 ## Installation
 
-1. Download `Surface-Slide-1.0.0-Windows-x64.zip` from the release page. GitHub’s source archives contain the documentation only.
-2. Close Cinema 4D. Move any older Surface Slide folder outside all plugin directories.
-3. Extract the `SurfaceSlideNative2027` folder into the `plugins` directory of your Cinema 4D preferences folder. Restart Cinema 4D.
+1. Download the **Windows x64 ZIP** above. GitHub’s automatic source archives contain the public documentation and artwork only.
+2. Close Cinema 4D. When upgrading, keep your existing `SurfaceSlideNative.ini` if you have one. Move older plugin copies outside all plugin search paths.
+3. Extract the included `SurfaceSlideNative2027` folder into the `plugins` directory of your Cinema 4D preferences folder. Place any saved INI next to `surface_slide_native.xdl64`.
+4. Restart Cinema 4D. Open **Surface Slide Settings** from Extensions or search for it with **Shift+C**. Changes are saved automatically. The plugin folder must be writable to save settings.
 
-The folder contains one compiled plugin. No extra scene objects, tags or deformers are needed. The plugin loads silently and has no separate tool to select.
+## Which key should I hold?
 
-## Controls
+Select an editable polygon object and enter point, edge or polygon mode. Drag an existing component. Preselection is optional. Release the mouse before releasing the key.
 
-Make a polygon object editable, switch to point, edge or polygon mode, then drag with **Move** or **Polygon Pen**. Preselection is optional. You can press the key after starting a drag.
+| Key | What happens | When to use it |
+| --- | --- | --- |
+| **M** · Along Normals | Each point projects back along its starting normal. If there’s no suitable intersection, it stays at its last accepted position. | Small, directed edits where you want to keep the direction of travel predictable. |
+| **Semicolon (`;`)** · Closest Point | Each point moves to the nearest surface position found on neighboring faces. | Moving around a bend where the original normal stops intersecting the surface. |
+| Both keys or neither | Pauses the surface constraint. | Free movement during the drag. |
+| **Ctrl+Alt+M** between drags | Replaces the stored reference with the current mesh. | After reshaping the mesh or starting a new series of edits. |
 
-| Physical key | Effect |
+**Why do the modes sometimes look identical?** Both follow the same orange guide during Edge Slide. The results also tend to match on flat surfaces. To compare them, turn off **Auto Edge Slide** and drag a point toward the silhouette of a sphere. Undo and repeat with the other key.
+
+The default bindings follow physical key positions. Semicolon is immediately to the right of L on a US keyboard. Custom shortcuts can conflict.
+
+## Edge Slide and settings
+
+With either mode key held, drag a point toward a connected neighbor, or drag one edge toward the opposite side of a quad. The orange guide shows the captured path. Turn away from it to resume surface projection.
+
+| Setting | Effect |
 | --- | --- |
-| **M** | **Along Normals** projects along the starting normal. Useful for small, directed adjustments. |
-| **;** (right of **L**) | **Closest Point** follows the nearest reachable area of the reference. Try this on stronger bends. |
-| Both keys, or neither | Pause the constraint during the drag. |
-| **Ctrl+Alt+M** with the mouse released | Use the current mesh as the new reference. |
+| **Auto Edge Slide** | Captures an aligned edge automatically. Turn it off to stay on the surface without edge constraints. |
+| **Snap to midpoint (50%)** | Catches the green midpoint during continuous edge sliding. Quantized steps take priority. |
+| **Edge highlight and percentage** | Shows the guide and accepted slide percentage. **FACE LIMIT** means the next position would collapse or flip a face. |
+| **Reference mesh** | Shows the stored surface in cyan and accepted point positions in green. |
+| **Quantize** | On by default. When enabled, every edge slide uses the chosen step. When disabled, hold **Shift** after starting the slide for temporary steps. |
+| **Step** | Percentage of each guide, from 0.1% to 100%. The default is **5%**. This setting is independent of Cinema 4D’s Move and Scale increments. |
 
-The plugin reserves these unmodified keys in supported editing contexts. Custom shortcuts can conflict. Release the mouse before releasing the mode key to finish a constrained move.
-
-## Automatic Edge Slide
-
-With either key held, drag one point along a neighboring edge or one edge toward the opposite side of a quad. The orange guides show the path. Both ends of a moving edge travel the same fraction along their respective guides. Move the cursor sideways to return to surface projection.
-
-Edge Slide skips ambiguous directions and very short screen projections. A triangle cannot provide a pair of guides for an edge. Loops and groups use surface projection. Rotate and Scale also use surface projection only.
-
-To disable automatic snapping, create `SurfaceSlideNative.ini` beside the plugin with the following contents and restart Cinema 4D. If the file already exists, edit the corresponding setting.
-
-```ini
-[SurfaceSlide]
-auto_edge_slide=0
-```
+**0%** is the start of the current drag. **50%** is halfway to the neighbor. Both ends of an edge travel the same fraction of their own guides. For guides of 20 cm and 100 cm, a 50% slide moves the endpoints 10 cm and 50 cm. Travel stops short of the far endpoint to avoid merging vertices.
 
 ## Reference and limits
 
-- The cyan guide shows the base polygon mesh stored in memory for the current series of edits. The green markers show accepted positions. The guide can remain visible after mouse release while a mode key is held.
-- Point edits and Undo do not reset the reference. Use **Ctrl+Alt+M** after reshaping the mesh. A change of object, transform or topology can rebuild the reference on the next drag. The reference is not saved in the scene.
-- Orange guides follow the current mesh at the start of each drag. They may diverge from an older cyan reference. Switching back to surface projection can then shift a point.
-- Polygon Pen can move existing components. Changes to topology end the constraint. Auto Weld and Reproject Result keep their native settings.
-- Projection constrains vertices. Faces, silhouette and volume can still change. A move may stop near a boundary or before a face collapses or flips.
+- The reference persists across point edits and Undo. It stays in memory for the current series of edits and is never saved in the scene. Changing the object, transform or topology can rebuild it.
+- Guides use the mesh at the start of each drag. They can diverge from an older reference. Reset with **Ctrl+Alt+M** when you want to adopt the new shape.
+- Polygon Pen keeps its own Auto Weld and Reproject Result settings. Topology changes end the constraint.
+- Projection moves vertices. Faces, silhouette and volume can still change. The reference uses the editable base mesh before subdivision or deformation.
+- The automatic edge constraint supports one point or one edge on a quad. Dense meshes, symmetry and soft selection have limited testing.
 
-## Compatibility
+## Compatibility and license
 
-Cinema 4D 2027 on Windows x64. Uses the Microsoft Visual C++ runtime. The reference is the editable base mesh, before subdivision or deformation. Performance on dense meshes and support for symmetry and soft selection are unverified.
-
-## License
+Cinema 4D 2027 on Windows x64 with the Microsoft Visual C++ runtime. The plugin is unsigned. Check the ZIP against `SHA256SUMS.txt` on the release page.
 
 Free for personal and commercial use. Source code is closed. Redistribution, modification, resale and repackaging require prior permission from the copyright holder. Provided as is, without warranty.
