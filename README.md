@@ -12,7 +12,7 @@ The workflow is inspired by [Maya’s Move Tool constraints](https://help.autode
 
 ## What’s new in 1.1.0
 
-- Open **Extensions → Surface Slide Settings** to edit settings in the Attribute Manager while keeping your current tool active.
+- Open **Extensions → Surface Slide** to edit settings in the Attribute Manager while keeping your current tool active.
 - See the actual percentage traveled along an edge, a midpoint marker and an optional snap at 50%.
 - Choose a percentage step for Move and Polygon Pen. Keep it active or hold Shift when you need it.
 
@@ -21,7 +21,7 @@ The workflow is inspired by [Maya’s Move Tool constraints](https://help.autode
 1. Download the **Windows x64 ZIP** above. GitHub’s automatic source archives contain the public documentation and artwork only.
 2. Close Cinema 4D. When upgrading, save your existing `SurfaceSlide.ini` or `SurfaceSlideNative.ini`. Move older plugin copies outside all plugin search paths.
 3. Extract the included `SurfaceSlide` folder into the `plugins` directory of your Cinema 4D preferences folder. Place your saved INI next to `SurfaceSlide.xdl64`. On startup the plugin copies the legacy settings to `SurfaceSlide.ini` only if the new file is missing.
-4. Restart Cinema 4D. Open **Surface Slide Settings** from Extensions or search for it with **Shift+C**. Changes are saved automatically. The plugin folder must be writable to save settings.
+4. Restart Cinema 4D. Open **Surface Slide** from Extensions or search for it with **Shift+C**. Changes are saved automatically. The plugin folder must be writable to save settings.
 
 ## Which key should I hold?
 
